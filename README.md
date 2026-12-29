@@ -1,20 +1,46 @@
-> Edited for use in IDX on 07/09/12
-
 # Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app) and migrated from Firebase Studio (Project IDX) to Google Antigravity.
 
 ## Get started
 
-#### Android
+### Antigravity Remote Agents
 
-Android previews are defined as a `workspace.onStart` hook and started as a vscode task when the workspace is opened/started.
+Environment setup is configured in `.agents/environment.json`, which installs dependencies automatically (`npm ci --no-audit --no-fund`) and starts the **Expo Web** dev server (`http://localhost:8081`) in a background terminal tab in every new cloud session. Workspace conventions and verification commands live in `AGENTS.md`.
 
-Note, if you can't find the task, either:
-- Rebuild the environment (using command palette: `IDX: Rebuild Environment`), or
-- Run `npm run android -- --tunnel` command manually run android and see the output in your terminal. The device should pick up this new command and switch to start displaying the output from it.
+### Local development (Antigravity IDE / terminal)
 
-In the output of this command/task, you'll find options to open the app in a
+Install dependencies:
+
+```bash
+npm ci
+```
+
+You can also use the **Run and Debug** menu (`.vscode/launch.json`) to launch Expo Web, Android, iOS, or all platforms.
+
+#### Web
+
+```bash
+EXPO_USE_FAST_RESOLVER=1 npm run web -- --port 8081
+```
+
+To build a static production web bundle:
+
+```bash
+EXPO_USE_FAST_RESOLVER=1 npx expo export --platform web
+```
+
+#### Android / iOS
+
+```bash
+EXPO_USE_FAST_RESOLVER=1 npm run android
+# or
+EXPO_USE_FAST_RESOLVER=1 npm run ios
+```
+
+Add `-- --tunnel` if connecting from a physical device over a tunnel (via `@expo/ngrok`, already included in `package.json`).
+
+In the output of this command, you'll find options to open the app in a:
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
@@ -22,21 +48,14 @@ In the output of this command/task, you'll find options to open the app in a
 
 You'll also find options to open the app's developer menu, reload the app, and more.
 
-#### Web
-
-Web previews will be started and managred automatically. Use the toolbar to manually refresh.
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Checks
 
 ```bash
-npm run reset-project
+npx tsc --noEmit
+npm run lint
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
 ## Learn more
 
