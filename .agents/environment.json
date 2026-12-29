@@ -1,0 +1,9 @@
+{
+  "install": "npm ci --no-audit --no-fund",
+  "terminals": [
+    {
+      "name": "Expo Web",
+      "command": "BROWSER=none EXPO_USE_FAST_RESOLVER=1 npx expo start --web --port 8081"
+    }
+  ]
+}

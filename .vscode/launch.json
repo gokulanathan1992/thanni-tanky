@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Expo Web",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "EXPO_USE_FAST_RESOLVER=1 npm run web -- --port 8081",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Expo Start (All Platforms)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "EXPO_USE_FAST_RESOLVER=1 npm start",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Expo Android",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "EXPO_USE_FAST_RESOLVER=1 npm run android",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Expo iOS",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "EXPO_USE_FAST_RESOLVER=1 npm run ios",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
